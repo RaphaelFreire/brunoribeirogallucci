@@ -21,7 +21,15 @@ document.addEventListener("DOMContentLoaded", () => {
   menuToggle.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
 
   menuLinks.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenuOpen(false);
+    const link = event.target.closest("a");
+    if (!link || !isMenuOpen() || event.defaultPrevented ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    setMenuOpen(false);
+    const fragment = link.getAttribute("href");
+    if (fragment.startsWith("#")) {
+      document.getElementById(fragment.slice(1))?.focus({ preventScroll: true });
+    }
   });
 
   document.addEventListener("click", closeMenuOutside);
